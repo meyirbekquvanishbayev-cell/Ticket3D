@@ -1,3 +1,13 @@
-node_modules/
-dist/
-.env
+.env*
+**/.env*
+**/__pycache__
+**/staticfiles
+**/*.sqlite3*
+**/*.pyc
+**/.venv
+.venv
+.git
+.idea
+.ruff_cache
+**/node_modules
+**/dist

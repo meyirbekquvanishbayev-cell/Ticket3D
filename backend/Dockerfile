@@ -1,6 +1,10 @@
 FROM python:3.12-slim
-WORKDIR /app
-COPY requirements.txt .
-RUN pip install --no-cache-dir -r requirements.txt
-COPY . .
-CMD ["sh","-c","python manage.py migrate --run-syncdb && python manage.py runserver 0.0.0.0:8000"]
+ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
+WORKDIR /app/backend
+COPY backend/requirements.txt ./
+RUN pip install --no-cache-dir -r requirements.txt && useradd -m app
+COPY --chown=app:app backend/ /app/backend/
+COPY --chown=app:app frontend/ /app/frontend/
+RUN mkdir -p /app/backend/staticfiles && chown -R app:app /app
+USER app
+CMD ["sh","start.sh"]
